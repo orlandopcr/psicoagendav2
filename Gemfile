@@ -30,8 +30,9 @@ gem "pagy", "~> 6.0"
 gem "friendly_id", "~> 5.5"
 
 # Background jobs
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 7.3"
 gem "redis", ">= 4.0.1"
+gem "connection_pool", "~> 2.4"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows]
