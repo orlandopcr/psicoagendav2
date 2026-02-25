@@ -1,0 +1,63 @@
+<% content_for(:title, "Mis Citas") %>
+
+<div class="space-y-6">
+  <div class="md:flex md:items-center md:justify-between">
+    <h1 class="text-2xl font-bold text-gray-900">Mis Citas</h1>
+    <% if current_user.patient? %>
+      <%= link_to "Agendar nueva cita", booking_professionals_path, class: "mt-4 md:mt-0 inline-flex items-center px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm" %>
+    <% end %>
+  </div>
+
+  <!-- Filters -->
+  <div class="flex gap-2 flex-wrap">
+    <%= link_to "Todas", appointments_path, class: "px-3 py-1.5 rounded-lg text-sm font-medium #{params[:filter].blank? ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300'}" %>
+    <%= link_to "Hoy", appointments_path(filter: "today"), class: "px-3 py-1.5 rounded-lg text-sm font-medium #{params[:filter] == 'today' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300'}" %>
+    <%= link_to "Próximas", appointments_path(filter: "upcoming"), class: "px-3 py-1.5 rounded-lg text-sm font-medium #{params[:filter] == 'upcoming' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300'}" %>
+    <%= link_to "Pendientes", appointments_path(filter: "pending"), class: "px-3 py-1.5 rounded-lg text-sm font-medium #{params[:filter] == 'pending' ? 'bg-yellow-500 text-white' : 'bg-white text-gray-700 border border-gray-300'}" %>
+    <%= link_to "Confirmadas", appointments_path(filter: "confirmed"), class: "px-3 py-1.5 rounded-lg text-sm font-medium #{params[:filter] == 'confirmed' ? 'bg-green-600 text-white' : 'bg-white text-gray-700 border border-gray-300'}" %>
+    <%= link_to "Pasadas", appointments_path(filter: "past"), class: "px-3 py-1.5 rounded-lg text-sm font-medium #{params[:filter] == 'past' ? 'bg-gray-600 text-white' : 'bg-white text-gray-700 border border-gray-300'}" %>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <% if @appointments.any? %>
+      <div class="divide-y divide-gray-100">
+        <% @appointments.each do |apt| %>
+          <a href="<%= appointment_path(apt) %>" class="block px-6 py-4 hover:bg-gray-50 transition">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="h-11 w-11 rounded-full bg-indigo-100 flex items-center justify-center">
+                  <span class="text-sm font-medium text-indigo-600">
+                    <%= current_user.professional? || current_user.org_admin? ? apt.patient.initials : apt.professional.initials %>
+                  </span>
+                </div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900">
+                    <% if current_user.professional? || current_user.org_admin? %>
+                      <%= apt.patient.full_name %>
+                    <% else %>
+                      <%= apt.professional.full_name %>
+                    <% end %>
+                  </p>
+                  <p class="text-xs text-gray-500"><%= apt.service.name %> · <%= apt.service.formatted_duration %></p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-medium text-gray-900"><%= l(apt.start_at, format: :short) %></p>
+                <p class="text-xs text-gray-500"><%= apt.start_at.strftime("%H:%M") %> - <%= apt.end_at.strftime("%H:%M") %></p>
+                <span class="inline-flex items-center mt-1 rounded-full px-2.5 py-0.5 text-xs font-medium <%= apt.status_badge_class %>"><%= apt.status_text %></span>
+              </div>
+            </div>
+          </a>
+        <% end %>
+      </div>
+      <% if @pagy.pages > 1 %>
+        <div class="px-6 py-4 border-t border-gray-100"><%== pagy_nav(@pagy) %></div>
+      <% end %>
+    <% else %>
+      <div class="px-6 py-16 text-center">
+        <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <p class="mt-4 text-sm text-gray-500">No hay citas para mostrar</p>
+      </div>
+    <% end %>
+  </div>
+</div>

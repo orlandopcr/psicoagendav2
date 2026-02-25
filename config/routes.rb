@@ -1,0 +1,71 @@
+Rails.application.routes.draw do
+  # Devise
+  devise_for :users,
+    controllers: {
+      registrations: "users/registrations",
+      omniauth_callbacks: "users/omniauth_callbacks"
+    }
+
+  # Root
+  root "pages#home"
+
+  # Health check (Railway)
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  # Dashboards
+  get "dashboard/professional", to: "dashboard#professional", as: :professional_dashboard
+  get "dashboard/patient", to: "dashboard#patient", as: :patient_dashboard
+
+  # Profile
+  resource :profile, only: [:show, :update]
+
+  # Google Calendar
+  get "google_calendar/connect", to: "google_calendar#connect", as: :connect_google_calendar
+  delete "google_calendar/disconnect", to: "google_calendar#disconnect", as: :disconnect_google_calendar
+
+  # Services
+  resources :services, except: [:show]
+
+  # Availabilities
+  resources :availabilities, only: [:index, :create, :update, :destroy]
+
+  # Appointments
+  resources :appointments, only: [:index, :show, :new, :create] do
+    member do
+      patch :confirm
+      patch :reject
+      patch :cancel
+      patch :complete
+    end
+    collection do
+      get :available_slots
+      get :professional_services
+    end
+  end
+
+  # Notifications
+  resources :notifications, only: [:index] do
+    member do
+      patch :mark_as_read
+    end
+    collection do
+      patch :mark_all_as_read
+    end
+  end
+
+  # Public booking
+  get "booking/professionals", to: "booking#professionals", as: :booking_professionals
+  get "booking/professionals/:id", to: "booking#show_professional", as: :booking_professional
+
+  # Admin panel
+  namespace :admin do
+    get "/", to: "dashboard#index", as: :dashboard
+    resources :users do
+      member do
+        patch :toggle_active
+      end
+    end
+    resources :organizations
+    resources :appointments, only: [:index]
+  end
+end

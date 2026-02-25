@@ -1,0 +1,50 @@
+<% content_for(:title, "Horarios de Atención") %>
+<div class="max-w-4xl mx-auto space-y-6">
+  <h1 class="text-2xl font-bold text-gray-900">Horarios de Atención</h1>
+
+  <!-- Add new block -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <h2 class="text-sm font-semibold text-gray-900 mb-4">Agregar bloque horario</h2>
+    <%= form_with model: Availability.new, url: availabilities_path, class: "flex flex-col sm:flex-row gap-4 items-end" do |f| %>
+      <div class="flex-1">
+        <label class="block text-xs font-medium text-gray-500 mb-1">Día</label>
+        <%= f.select :day_of_week, Availability::DAY_NAMES.each_with_index.map { |name, i| [name, i] }, {}, class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-500 mb-1">Desde</label>
+        <%= f.time_field :start_time, value: "09:00", class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-500 mb-1">Hasta</label>
+        <%= f.time_field :end_time, value: "13:00", class: "block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" %>
+      </div>
+      <%= f.submit "Agregar", class: "px-5 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 cursor-pointer" %>
+    <% end %>
+  </div>
+
+  <!-- Schedule -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <% Availability::DAY_NAMES.each_with_index do |day_name, i| %>
+      <div class="px-6 py-4 border-b border-gray-100 last:border-b-0">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-gray-900"><%= day_name %></h3>
+          <% blocks = @grouped[i] || [] %>
+          <% if blocks.any? %>
+            <div class="flex items-center gap-2 flex-wrap">
+              <% blocks.each do |avail| %>
+                <div class="inline-flex items-center gap-1 px-3 py-1.5 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium">
+                  <%= avail.formatted_range %>
+                  <%= link_to availability_path(avail), data: { turbo_method: :delete, turbo_confirm: "¿Eliminar este bloque?" }, class: "ml-1 text-indigo-400 hover:text-red-500" do %>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <span class="text-xs text-gray-400">Sin horario</span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

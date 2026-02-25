@@ -1,0 +1,40 @@
+<% content_for(:title, "Organizaciones") %>
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-gray-900">Organizaciones</h1>
+    <%= link_to "Nueva organización", new_admin_organization_path, class: "inline-flex items-center px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm" %>
+  </div>
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ciudad</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
+          <th class="px-6 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @organizations.each do |org| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4"><%= link_to org.name, admin_organization_path(org), class: "text-sm font-medium text-indigo-600 hover:text-indigo-900" %></td>
+            <td class="px-6 py-4 text-sm text-gray-500"><%= org.email %></td>
+            <td class="px-6 py-4 text-sm text-gray-500"><%= org.city %></td>
+            <td class="px-6 py-4">
+              <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium <%= org.active? ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+                <%= org.active? ? 'Activa' : 'Inactiva' %>
+              </span>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <%= link_to "Editar", edit_admin_organization_path(org), class: "text-sm text-indigo-600 hover:text-indigo-900" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @pagy.pages > 1 %>
+      <div class="px-6 py-4 border-t"><%== pagy_nav(@pagy) %></div>
+    <% end %>
+  </div>
+</div>

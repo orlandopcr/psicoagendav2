@@ -1,0 +1,8 @@
+// Import and register all your controllers from the importmap via controllers/**/*_controller
+import { application } from "controllers/application"
+
+import AlertController from "controllers/alert_controller"
+application.register("alert", AlertController)
+
+import DropdownController from "controllers/dropdown_controller"
+application.register("dropdown", DropdownController)

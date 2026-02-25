@@ -1,0 +1,74 @@
+<% content_for(:title, "Profesionales") %>
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900">Buscar Profesional</h1>
+    <p class="mt-2 text-gray-500">Encuentra al profesional ideal y agenda tu cita</p>
+  </div>
+
+  <!-- Search -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+    <%= form_with url: booking_professionals_path, method: :get, class: "max-w-xl" do %>
+      <label class="block text-sm font-medium text-gray-700 mb-2">Buscar por nombre</label>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <input type="text" name="q" value="<%= params[:q] %>" placeholder="Ej: María González..."
+          class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm pl-11 pr-4 py-3">
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Results -->
+  <% if @professionals.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @professionals.each do |prof| %>
+        <a href="<%= booking_professional_path(prof) %>" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-lg hover:border-indigo-200 transition-all duration-200 group">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="h-14 w-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-200">
+              <span class="text-lg font-bold text-white"><%= prof.initials %></span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-lg font-semibold text-gray-900 truncate"><%= prof.full_name %></h3>
+              <p class="text-sm text-gray-500 truncate"><%= prof.organization&.name || "Profesional independiente" %></p>
+            </div>
+          </div>
+
+          <% if prof.services.active.any? %>
+            <div class="mb-4">
+              <p class="text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">Servicios</p>
+              <div class="flex flex-wrap gap-1.5">
+                <% prof.services.active.limit(3).each do |s| %>
+                  <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium bg-indigo-50 text-indigo-700"><%= s.name %></span>
+                <% end %>
+                <% if prof.services.active.count > 3 %>
+                  <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium bg-gray-100 text-gray-500">+<%= prof.services.active.count - 3 %> más</span>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+            <span class="text-sm text-gray-500">
+              <% if prof.services.active.any? %>
+                Desde <%= prof.services.active.order(:price).first&.formatted_price %>
+              <% end %>
+            </span>
+            <span class="text-sm font-medium text-indigo-600 group-hover:text-indigo-800 inline-flex items-center gap-1">
+              Ver horarios
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 px-6 py-16 text-center">
+      <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <p class="mt-4 text-gray-500">No se encontraron profesionales</p>
+      <% if params[:q].present? %>
+        <%= link_to "Limpiar búsqueda", booking_professionals_path, class: "mt-3 inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

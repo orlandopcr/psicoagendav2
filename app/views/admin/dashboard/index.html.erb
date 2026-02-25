@@ -1,0 +1,68 @@
+<% content_for(:title, "Admin Dashboard") %>
+<div class="space-y-8">
+  <h1 class="text-2xl font-bold text-gray-900">Panel de Administración</h1>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+      <p class="text-sm font-medium text-gray-500">Usuarios totales</p>
+      <p class="mt-1 text-3xl font-bold text-gray-900"><%= @stats[:total_users] %></p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+      <p class="text-sm font-medium text-gray-500">Profesionales</p>
+      <p class="mt-1 text-3xl font-bold text-indigo-600"><%= @stats[:total_professionals] %></p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+      <p class="text-sm font-medium text-gray-500">Citas esta semana</p>
+      <p class="mt-1 text-3xl font-bold text-green-600"><%= @stats[:appointments_this_week] %></p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+      <p class="text-sm font-medium text-gray-500">Pendientes</p>
+      <p class="mt-1 text-3xl font-bold text-yellow-600"><%= @stats[:pending_appointments] %></p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Recent users -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="font-semibold text-gray-900">Usuarios recientes</h2>
+        <%= link_to "Ver todos →", admin_users_path, class: "text-sm text-indigo-600 font-medium" %>
+      </div>
+      <div class="divide-y divide-gray-100">
+        <% @recent_users.each do |user| %>
+          <a href="<%= admin_user_path(user) %>" class="block px-6 py-3 hover:bg-gray-50">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-gray-900"><%= user.full_name %></p>
+                <p class="text-xs text-gray-500"><%= user.email %></p>
+              </div>
+              <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-800"><%= user.role %></span>
+            </div>
+          </a>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Recent appointments -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="font-semibold text-gray-900">Citas recientes</h2>
+        <%= link_to "Ver todas →", admin_appointments_path, class: "text-sm text-indigo-600 font-medium" %>
+      </div>
+      <div class="divide-y divide-gray-100">
+        <% @recent_appointments.each do |apt| %>
+          <div class="px-6 py-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-gray-900"><%= apt.patient.full_name %> → <%= apt.professional.full_name %></p>
+                <p class="text-xs text-gray-500"><%= apt.service.name %> · <%= l(apt.start_at, format: :short) %></p>
+              </div>
+              <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium <%= apt.status_badge_class %>"><%= apt.status_text %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
