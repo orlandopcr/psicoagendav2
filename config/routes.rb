@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Health check
+  get "up" => "rails/health#show", as: :rails_health_check
+
   # Devise
   devise_for :users,
     controllers: {
@@ -8,9 +11,6 @@ Rails.application.routes.draw do
 
   # Root
   root "pages#home"
-
-  # Health check (Railway)
-  get "up" => "rails/health#show", as: :rails_health_check
 
   # Dashboards
   get "dashboard/professional", to: "dashboard#professional", as: :professional_dashboard
