@@ -1,0 +1,15 @@
+<h1>¡Tu cita ha sido confirmada! ✅</h1>
+<p>Hola <%= @patient.first_name %>,</p>
+<p>Tu cita con <strong><%= @professional.full_name %></strong> ha sido confirmada.</p>
+
+<div class="info-box">
+  <div class="info-row"><span class="info-label">Servicio:</span> <span class="info-value"><%= @service.name %></span></div>
+  <div class="info-row"><span class="info-label">Fecha:</span> <span class="info-value"><%= I18n.l(@appointment.start_at, format: :long) %></span></div>
+  <div class="info-row"><span class="info-label">Hora:</span> <span class="info-value"><%= @appointment.start_at.strftime("%H:%M") %> - <%= @appointment.end_at.strftime("%H:%M") %></span></div>
+</div>
+
+<% if @appointment.meeting_url.present? %>
+  <p><strong>Enlace de videollamada:</strong> <a href="<%= @appointment.meeting_url %>"><%= @appointment.meeting_url %></a></p>
+<% end %>
+
+<a href="<%= appointment_url(@appointment) %>" class="btn">Ver detalle de la cita</a>

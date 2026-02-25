@@ -1,0 +1,122 @@
+<% content_for(:title, "Dashboard Profesional") %>
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-2xl font-bold text-gray-900">Bienvenido, <%= current_user.first_name %> 👋</h1>
+    <p class="text-gray-500">Resumen de tu día y actividad reciente</p>
+  </div>
+
+  <!-- Weekly stats -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+      <p class="text-sm font-medium text-gray-500">Esta semana</p>
+      <p class="mt-1 text-3xl font-bold text-gray-900"><%= @weekly_stats[:total] %></p>
+      <p class="text-xs text-gray-400">citas agendadas</p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+      <p class="text-sm font-medium text-gray-500">Confirmadas</p>
+      <p class="mt-1 text-3xl font-bold text-green-600"><%= @weekly_stats[:confirmed] %></p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+      <p class="text-sm font-medium text-gray-500">Completadas</p>
+      <p class="mt-1 text-3xl font-bold text-blue-600"><%= @weekly_stats[:completed] %></p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+      <p class="text-sm font-medium text-gray-500">Canceladas</p>
+      <p class="mt-1 text-3xl font-bold text-gray-400"><%= @weekly_stats[:cancelled] %></p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Today's appointments -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h2 class="font-semibold text-gray-900">📅 Citas de hoy</h2>
+      </div>
+      <% if @today_appointments.any? %>
+        <div class="divide-y divide-gray-100">
+          <% @today_appointments.each do |apt| %>
+            <a href="<%= appointment_path(apt) %>" class="block px-6 py-4 hover:bg-gray-50 transition">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="h-9 w-9 rounded-full bg-indigo-100 flex items-center justify-center">
+                    <span class="text-xs font-medium text-indigo-600"><%= apt.patient.initials %></span>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-900"><%= apt.patient.full_name %></p>
+                    <p class="text-xs text-gray-500"><%= apt.service.name %></p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm font-semibold text-gray-900"><%= apt.start_at.strftime("%H:%M") %></p>
+                  <span class="text-xs px-2 py-0.5 rounded-full <%= apt.status_badge_class %>"><%= apt.status_text %></span>
+                </div>
+              </div>
+            </a>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="px-6 py-8 text-center text-gray-500">
+          <p class="text-sm">No tienes citas para hoy 🎉</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Pending requests -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <h2 class="font-semibold text-gray-900">⏳ Solicitudes pendientes</h2>
+        <% if @pending_appointments.any? %>
+          <span class="text-xs bg-yellow-100 text-yellow-800 px-2.5 py-1 rounded-full font-medium"><%= @pending_appointments.count %></span>
+        <% end %>
+      </div>
+      <% if @pending_appointments.any? %>
+        <div class="divide-y divide-gray-100">
+          <% @pending_appointments.each do |apt| %>
+            <div class="px-6 py-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-gray-900"><%= apt.patient.full_name %></p>
+                  <p class="text-xs text-gray-500"><%= apt.service.name %> · <%= l(apt.start_at, format: :short) %> <%= apt.start_at.strftime("%H:%M") %></p>
+                </div>
+                <div class="flex gap-2">
+                  <%= link_to "✓", confirm_appointment_path(apt), data: { turbo_method: :patch }, class: "px-3 py-1.5 text-xs font-medium bg-green-600 text-white rounded-lg hover:bg-green-700" %>
+                  <%= link_to "✗", reject_appointment_path(apt), data: { turbo_method: :patch, turbo_confirm: "¿Rechazar esta cita?" }, class: "px-3 py-1.5 text-xs font-medium bg-white text-red-600 border border-red-200 rounded-lg hover:bg-red-50" %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="px-6 py-8 text-center text-gray-500">
+          <p class="text-sm">No hay solicitudes pendientes</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Upcoming -->
+  <% if @upcoming_appointments.any? %>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <h2 class="font-semibold text-gray-900">Próximas citas</h2>
+        <%= link_to "Ver todas →", appointments_path(filter: "upcoming"), class: "text-sm text-indigo-600 hover:text-indigo-800 font-medium" %>
+      </div>
+      <div class="divide-y divide-gray-100">
+        <% @upcoming_appointments.each do |apt| %>
+          <a href="<%= appointment_path(apt) %>" class="block px-6 py-3 hover:bg-gray-50">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center"><span class="text-xs font-medium text-indigo-600"><%= apt.patient.initials %></span></div>
+                <div>
+                  <p class="text-sm font-medium text-gray-900"><%= apt.patient.full_name %> - <%= apt.service.name %></p>
+                </div>
+              </div>
+              <p class="text-sm text-gray-500"><%= l(apt.start_at, format: :short) %> <%= apt.start_at.strftime("%H:%M") %></p>
+            </div>
+          </a>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

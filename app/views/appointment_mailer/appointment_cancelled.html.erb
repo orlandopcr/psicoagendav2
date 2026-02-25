@@ -1,0 +1,13 @@
+<h1>Cita cancelada</h1>
+<p>La siguiente cita ha sido cancelada:</p>
+
+<div class="info-box">
+  <div class="info-row"><span class="info-label">Servicio:</span> <span class="info-value"><%= @service.name %></span></div>
+  <div class="info-row"><span class="info-label">Profesional:</span> <span class="info-value"><%= @professional.full_name %></span></div>
+  <div class="info-row"><span class="info-label">Paciente:</span> <span class="info-value"><%= @patient.full_name %></span></div>
+  <div class="info-row"><span class="info-label">Fecha:</span> <span class="info-value"><%= I18n.l(@appointment.start_at, format: :long) %></span></div>
+</div>
+
+<% if @appointment.cancellation_reason.present? %>
+  <p><strong>Motivo:</strong> <%= @appointment.cancellation_reason %></p>
+<% end %>

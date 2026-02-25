@@ -1,0 +1,11 @@
+<h1>Cita no disponible</h1>
+<p>Hola <%= @patient.first_name %>,</p>
+<p>Lamentablemente, tu solicitud de cita con <strong><%= @professional.full_name %></strong> no pudo ser aceptada.</p>
+
+<div class="info-box">
+  <div class="info-row"><span class="info-label">Servicio:</span> <span class="info-value"><%= @service.name %></span></div>
+  <div class="info-row"><span class="info-label">Fecha solicitada:</span> <span class="info-value"><%= I18n.l(@appointment.start_at, format: :long) %></span></div>
+</div>
+
+<p>Te invitamos a agendar en otro horario disponible.</p>
+<a href="<%= root_url %>" class="btn">Buscar otro horario</a>

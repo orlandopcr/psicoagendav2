@@ -1,0 +1,17 @@
+<h1>Nueva solicitud de cita 📅</h1>
+<p>Hola <%= @professional.first_name %>,</p>
+<p><strong><%= @patient.full_name %></strong> ha solicitado una cita contigo.</p>
+
+<div class="info-box">
+  <div class="info-row"><span class="info-label">Servicio:</span> <span class="info-value"><%= @service.name %></span></div>
+  <div class="info-row"><span class="info-label">Fecha:</span> <span class="info-value"><%= I18n.l(@appointment.start_at, format: :long) %></span></div>
+  <div class="info-row"><span class="info-label">Hora:</span> <span class="info-value"><%= @appointment.start_at.strftime("%H:%M") %> - <%= @appointment.end_at.strftime("%H:%M") %></span></div>
+  <div class="info-row"><span class="info-label">Duración:</span> <span class="info-value"><%= @service.formatted_duration %></span></div>
+</div>
+
+<% if @appointment.patient_notes.present? %>
+  <p><strong>Notas del paciente:</strong> <%= @appointment.patient_notes %></p>
+<% end %>
+
+<p>Puedes confirmar o rechazar esta solicitud desde tu panel.</p>
+<a href="<%= appointment_url(@appointment) %>" class="btn">Ver solicitud</a>

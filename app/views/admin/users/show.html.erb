@@ -1,0 +1,42 @@
+<% content_for(:title, @user.full_name) %>
+<div class="space-y-6">
+  <%= link_to "← Volver a usuarios", admin_users_path, class: "text-sm text-gray-500 hover:text-gray-700" %>
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="h-14 w-14 rounded-full bg-indigo-600 flex items-center justify-center"><span class="text-lg font-bold text-white"><%= @user.initials %></span></div>
+        <div>
+          <h1 class="text-xl font-bold text-gray-900"><%= @user.full_name %></h1>
+          <p class="text-sm text-gray-500"><%= @user.email %> · <%= @user.role.humanize %></p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <%= link_to "Editar", edit_admin_user_path(@user), class: "px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700" %>
+        <%= link_to @user.active? ? "Desactivar" : "Activar", toggle_active_admin_user_path(@user), data: { turbo_method: :patch }, class: "px-4 py-2 text-sm font-medium border rounded-lg #{@user.active? ? 'text-red-700 border-red-200 hover:bg-red-50' : 'text-green-700 border-green-200 hover:bg-green-50'}" %>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+      <div class="bg-gray-50 rounded-lg p-3"><p class="text-xs text-gray-400">Teléfono</p><p class="text-sm font-medium"><%= @user.phone || "—" %></p></div>
+      <div class="bg-gray-50 rounded-lg p-3"><p class="text-xs text-gray-400">Organización</p><p class="text-sm font-medium"><%= @user.organization&.name || "—" %></p></div>
+      <div class="bg-gray-50 rounded-lg p-3"><p class="text-xs text-gray-400">Registrado</p><p class="text-sm font-medium"><%= l(@user.created_at, format: :short) %></p></div>
+      <div class="bg-gray-50 rounded-lg p-3"><p class="text-xs text-gray-400">Último login</p><p class="text-sm font-medium"><%= @user.current_sign_in_at ? l(@user.current_sign_in_at, format: :short) : "Nunca" %></p></div>
+    </div>
+  </div>
+
+  <% if @appointments.any? %>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="px-6 py-4 border-b"><h2 class="font-semibold text-gray-900">Citas recientes</h2></div>
+      <div class="divide-y divide-gray-100">
+        <% @appointments.each do |apt| %>
+          <div class="px-6 py-3 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-900"><%= apt.patient.full_name %> → <%= apt.professional.full_name %></p>
+              <p class="text-xs text-gray-500"><%= apt.service.name %> · <%= l(apt.start_at, format: :short) %></p>
+            </div>
+            <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium <%= apt.status_badge_class %>"><%= apt.status_text %></span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
