@@ -36,6 +36,10 @@ admin.assign_attributes(
 admin.save!
 puts "  ✅ Admin: #{admin.email}"
 
+# Ensure admin user is approved
+admin = User.find_by(email: "admin@psicoagenda.cl") || User.find_by(role: :admin)
+admin&.update!(approved: true, approved_at: Time.current)
+
 # Professional
 pro = User.find_or_initialize_by(email: "psicologa@psicoagenda.cl")
 pro.assign_attributes(

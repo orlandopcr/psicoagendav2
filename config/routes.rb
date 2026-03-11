@@ -64,6 +64,8 @@ Rails.application.routes.draw do
     resources :users, only: [:index, :show, :edit, :update, :destroy] do
       member do
         patch :toggle_active
+        patch :approve
+        patch :reject
       end
     end
     resources :organizations

@@ -1,0 +1,4 @@
+es:
+  devise:
+    failure:
+      not_approved: "Tu cuenta aún no ha sido aprobada por un administrador. Te notificaremos cuando esté lista."

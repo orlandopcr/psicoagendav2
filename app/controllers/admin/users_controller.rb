@@ -1,5 +1,5 @@
 class Admin::UsersController < Admin::BaseController
-  before_action :set_user, only: [:show, :edit, :update, :destroy, :toggle_active]
+  before_action :set_user, only: [:show, :edit, :update, :destroy, :toggle_active, :approve, :reject]
 
   def index
     @users = User.all.order(created_at: :desc)
@@ -38,6 +38,17 @@ class Admin::UsersController < Admin::BaseController
   def toggle_active
     @user.update!(active: !@user.active?)
     redirect_back fallback_location: admin_users_path, notice: "Estado de usuario actualizado"
+  end
+
+  def approve
+    @user.approve!
+    # TODO: enviar email de notificación
+    redirect_to admin_user_path(@user), notice: "Usuario #{@user.full_name} aprobado exitosamente"
+  end
+
+  def reject
+    @user.reject!
+    redirect_to admin_user_path(@user), notice: "Usuario #{@user.full_name} rechazado"
   end
 
   private
