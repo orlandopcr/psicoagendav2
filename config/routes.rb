@@ -60,7 +60,7 @@ Rails.application.routes.draw do
   # Admin panel
   namespace :admin do
     get "/", to: "dashboard#index", as: :dashboard
-    resources :users do
+    resources :users, only: [:index, :show, :edit, :update, :destroy] do
       member do
         patch :toggle_active
       end

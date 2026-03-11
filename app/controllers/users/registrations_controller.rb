@@ -1,40 +1,13 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   protected
 
-  def build_resource(hash = {})
-    super
-    return unless resource.role.in?(%w[professional org_admin])
-
-    if params[:independent_professional] == "1"
-      # Profesional particular: crear organización automática
-      resource.after_save_organization = :particular
-    elsif params[:organization_id].present?
-      resource.organization_id = params[:organization_id]
-    elsif params[:organization_name].present?
-      org = Organization.create(
-        name: params[:organization_name],
-        city: params[:organization_city],
-        country: "Chile",
-        organization_type: :clinic,
-        email: resource.email
-      )
-      resource.organization = org if org.persisted?
-    end
-  end
-
   def after_sign_up_path_for(resource)
-    if resource.professional? || resource.org_admin?
-      create_organization_if_needed(resource)
-      dashboard_path
-    else
-      dashboard_path
-    end
+    create_organization_if_needed(resource) if resource.professional? || resource.org_admin?
+    dashboard_path
   end
 
   def after_inactive_sign_up_path_for(resource)
-    if resource.professional? || resource.org_admin?
-      create_organization_if_needed(resource)
-    end
+    create_organization_if_needed(resource) if resource.professional? || resource.org_admin?
     new_user_session_path
   end
 
@@ -48,7 +21,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
   def sign_up_params
-    params.require(:user).permit(:first_name, :last_name, :email, :phone, :password, :password_confirmation, :role)
+    params.require(:user).permit(:first_name, :last_name, :email, :phone, :password, :password_confirmation, :role, :specialty)
   end
 
   def account_update_params

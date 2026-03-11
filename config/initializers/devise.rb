@@ -1,5 +1,5 @@
 Devise.setup do |config|
-  config.mailer_sender = ENV.fetch("MAILER_FROM", "notificaciones@psicoagenda.cl")
+  config.mailer_sender = ENV.fetch("MAILER_FROM", "notificaciones@citeo.app")
   require "devise/orm/active_record"
 
   config.case_insensitive_keys = [:email]

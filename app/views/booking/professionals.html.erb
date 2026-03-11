@@ -7,15 +7,21 @@
 
   <!-- Search -->
   <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-    <%= form_with url: booking_professionals_path, method: :get, class: "max-w-xl" do %>
-      <label class="block text-sm font-medium text-gray-700 mb-2">Buscar por nombre</label>
-      <div class="relative">
+    <%= form_with url: booking_professionals_path, method: :get, class: "flex flex-col sm:flex-row gap-3" do %>
+      <div class="relative flex-1">
         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
           <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
-        <input type="text" name="q" value="<%= params[:q] %>" placeholder="Ej: María González..."
+        <input type="text" name="q" value="<%= params[:q] %>" placeholder="Buscar por nombre..."
           class="block w-full rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm pl-11 pr-4 py-3">
       </div>
+      <select name="specialty" class="rounded-xl border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-3 px-4">
+        <option value="">Todas las especialidades</option>
+        <% User.where(role: [:professional, :org_admin]).where.not(specialty: [nil, ""]).distinct.pluck(:specialty).sort.each do |spec| %>
+          <option value="<%= spec %>" <%= "selected" if params[:specialty] == spec %>><%= spec %></option>
+        <% end %>
+      </select>
+      <button type="submit" class="px-6 py-3 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition">Buscar</button>
     <% end %>
   </div>
 
@@ -30,7 +36,7 @@
             </div>
             <div class="min-w-0">
               <h3 class="text-lg font-semibold text-gray-900 truncate"><%= prof.full_name %></h3>
-              <p class="text-sm text-gray-500 truncate"><%= prof.organization&.particular? ? "Profesional particular" : prof.organization&.name || "Profesional independiente" %></p>
+              <p class="text-sm text-gray-500 truncate"><%= prof.specialty.present? ? prof.specialty : (prof.organization&.particular? ? "Profesional particular" : prof.organization&.name || "Profesional independiente") %></p>
             </div>
           </div>
 

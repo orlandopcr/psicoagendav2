@@ -1,113 +1,148 @@
-<% content_for(:title, "PsicoAgenda - Agenda tu cita online") %>
+<% content_for(:title, "Citeo - Agenda tu cita online") %>
 
-<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-  <!-- Hero -->
-  <header class="relative overflow-hidden">
-    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<!-- Navbar -->
+<nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
       <div class="flex items-center gap-2">
-        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        </div>
-        <span class="text-2xl font-bold text-gray-900">PsicoAgenda</span>
+        <a href="<%= root_path %>" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="text-xl font-bold text-gray-900">Citeo</span>
+        </a>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3">
         <% if user_signed_in? %>
-          <% dashboard = current_user.professional? || current_user.org_admin? ? professional_dashboard_path : current_user.admin? ? admin_dashboard_path : patient_dashboard_path %>
-          <%= link_to "Ir al panel", dashboard, class: "px-5 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm" %>
+          <%= link_to "Mi Panel", dashboard_path, class: "text-sm font-medium text-gray-700 hover:text-indigo-600" %>
         <% else %>
-          <%= link_to "Iniciar sesión", new_user_session_path, class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
-          <%= link_to "Registrarse", new_user_registration_path, class: "px-5 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm" %>
+          <%= link_to "Iniciar sesión", new_user_session_path, class: "text-sm font-medium text-gray-700 hover:text-indigo-600" %>
+          <%= link_to "Registrarse", new_user_registration_path, class: "px-4 py-2 rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700" %>
         <% end %>
       </div>
-    </nav>
+    </div>
+  </div>
+</nav>
 
-    <div class="max-w-7xl mx-auto px-6 pt-16 pb-24">
-      <div class="text-center max-w-3xl mx-auto">
-        <h1 class="text-5xl sm:text-6xl font-extrabold text-gray-900 leading-tight">
-          Tu salud mental,<br>
-          <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">una cita a la vez</span>
-        </h1>
-        <p class="mt-6 text-xl text-gray-600 leading-relaxed">
-          Encuentra psicólogos profesionales y agenda tu consulta online en minutos.
-          Simple, seguro y accesible.
-        </p>
-        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-          <%= link_to booking_professionals_path, class: "px-8 py-4 bg-indigo-600 text-white rounded-xl text-lg font-semibold hover:bg-indigo-700 shadow-lg hover:shadow-xl transition" do %>
-            Buscar profesionales →
-          <% end %>
-          <% unless user_signed_in? %>
-            <%= link_to "Soy profesional", new_user_registration_path(role: "professional"), class: "px-8 py-4 bg-white text-gray-700 rounded-xl text-lg font-semibold border-2 border-gray-200 hover:border-indigo-300 hover:bg-gray-50 transition" %>
-          <% end %>
-        </div>
+<!-- Hero -->
+<div class="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900">
+        Tu <span id="rotating-word" class="text-indigo-600 inline-block transition-all duration-500">bienestar</span>,<br>
+        una cita a la vez
+      </h1>
+      <p class="mt-6 text-xl text-gray-500 max-w-2xl mx-auto">
+        Encuentra profesionales y agenda tu consulta online en minutos. Simple, seguro y accesible.
+      </p>
+
+      <!-- Search bar -->
+      <div class="mt-10 max-w-2xl mx-auto">
+        <%= form_with url: booking_professionals_path, method: :get, class: "flex flex-col sm:flex-row gap-3" do %>
+          <div class="relative flex-1">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input type="text" name="q" placeholder="Buscar por nombre..." class="block w-full rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 pl-11 pr-4 py-4 text-base">
+          </div>
+          <select name="specialty" class="rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-4 px-4 text-base text-gray-500">
+            <option value="">Todas las especialidades</option>
+            <% User.where(role: [:professional, :org_admin]).where.not(specialty: [nil, ""]).distinct.pluck(:specialty).sort.each do |spec| %>
+              <option value="<%= spec %>"><%= spec %></option>
+            <% end %>
+          </select>
+          <button type="submit" class="px-8 py-4 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition shadow-lg">
+            Buscar
+          </button>
+        <% end %>
+      </div>
+
+      <div class="mt-6 flex items-center justify-center gap-4 flex-wrap">
+        <span class="text-sm text-gray-400">Popular:</span>
+        <%= link_to "Psicología", booking_professionals_path(specialty: "Psicología"), class: "text-sm text-indigo-600 hover:text-indigo-800 font-medium" %>
+        <%= link_to "Manicure", booking_professionals_path(specialty: "Manicure"), class: "text-sm text-indigo-600 hover:text-indigo-800 font-medium" %>
+        <%= link_to "Nutrición", booking_professionals_path(specialty: "Nutrición"), class: "text-sm text-indigo-600 hover:text-indigo-800 font-medium" %>
+        <%= link_to "Kinesiología", booking_professionals_path(specialty: "Kinesiología"), class: "text-sm text-indigo-600 hover:text-indigo-800 font-medium" %>
       </div>
     </div>
-  </header>
+  </div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full opacity-30 blur-3xl"></div>
+</div>
 
-  <!-- Features -->
-  <section class="max-w-7xl mx-auto px-6 py-24">
+<!-- Features -->
+<div class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
-      <h2 class="text-3xl font-bold text-gray-900">¿Cómo funciona?</h2>
-      <p class="mt-4 text-lg text-gray-600">Tres simples pasos para cuidar tu bienestar</p>
+      <h2 class="text-3xl font-bold text-gray-900">¿Por qué Citeo?</h2>
+      <p class="mt-4 text-lg text-gray-500">Todo lo que necesitas para gestionar tus citas</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="text-center p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
-        <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-          <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <div class="text-center p-8 rounded-2xl bg-gradient-to-b from-indigo-50 to-white border border-indigo-100">
+        <div class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         </div>
-        <h3 class="text-xl font-semibold text-gray-900">1. Busca</h3>
-        <p class="mt-3 text-gray-600">Encuentra al profesional ideal según tus necesidades</p>
+        <h3 class="text-lg font-semibold text-gray-900">Agenda en segundos</h3>
+        <p class="mt-2 text-gray-500">Elige profesional, servicio y horario. Sin llamadas, sin esperas.</p>
       </div>
-      <div class="text-center p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
-        <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-          <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <div class="text-center p-8 rounded-2xl bg-gradient-to-b from-purple-50 to-white border border-purple-100">
+        <div class="w-14 h-14 bg-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
-        <h3 class="text-xl font-semibold text-gray-900">2. Agenda</h3>
-        <p class="mt-3 text-gray-600">Elige el horario que mejor se adapte a tu rutina</p>
+        <h3 class="text-lg font-semibold text-gray-900">Seguro y privado</h3>
+        <p class="mt-2 text-gray-500">Tus datos protegidos. Comunicación cifrada entre profesional y cliente.</p>
       </div>
-      <div class="text-center p-8 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
-        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+      <div class="text-center p-8 rounded-2xl bg-gradient-to-b from-cyan-50 to-white border border-cyan-100">
+        <div class="w-14 h-14 bg-cyan-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
         </div>
-        <h3 class="text-xl font-semibold text-gray-900">3. Consulta</h3>
-        <p class="mt-3 text-gray-600">Asiste a tu cita online o presencial con total comodidad</p>
+        <h3 class="text-lg font-semibold text-gray-900">Recordatorios automáticos</h3>
+        <p class="mt-2 text-gray-500">Notificaciones por email para que nunca olvides una cita.</p>
       </div>
     </div>
-  </section>
-
-  <!-- Professionals -->
-  <% if @professionals.any? %>
-    <section class="max-w-7xl mx-auto px-6 py-16">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold text-gray-900">Nuestros Profesionales</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <% @professionals.each do |professional| %>
-          <a href="<%= booking_professional_path(professional) %>" class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition border border-gray-100 group">
-            <div class="flex items-center gap-4">
-              <div class="h-14 w-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center group-hover:scale-110 transition">
-                <span class="text-lg font-bold text-white"><%= professional.initials %></span>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-gray-900"><%= professional.full_name %></h3>
-                <p class="text-sm text-gray-500"><%= professional.organization&.name %></p>
-              </div>
-            </div>
-            <div class="mt-4 flex items-center text-sm text-indigo-600 font-medium group-hover:text-indigo-800">
-              Ver horarios disponibles →
-            </div>
-          </a>
-        <% end %>
-      </div>
-      <div class="text-center mt-8">
-        <%= link_to "Ver todos los profesionales →", booking_professionals_path, class: "text-indigo-600 hover:text-indigo-800 font-semibold" %>
-      </div>
-    </section>
-  <% end %>
-
-  <!-- Footer -->
-  <footer class="border-t border-gray-200 py-12">
-    <div class="max-w-7xl mx-auto px-6 text-center text-sm text-gray-500">
-      <p>© <%= Date.current.year %> PsicoAgenda. Hecho con ❤️ en Chile.</p>
-    </div>
-  </footer>
+  </div>
 </div>
+
+<!-- CTA -->
+<div class="py-24 bg-indigo-600">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-bold text-white">¿Eres profesional?</h2>
+    <p class="mt-4 text-lg text-indigo-200">Únete a Citeo y gestiona tus citas de forma simple y profesional</p>
+    <div class="mt-8">
+      <%= link_to "Registrarme gratis", new_user_registration_path(role: "professional"), class: "rounded-xl bg-white px-8 py-4 text-sm font-semibold text-indigo-600 shadow-lg hover:bg-indigo-50 transition" %>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <span class="text-lg font-bold text-white">Citeo</span>
+      </div>
+      <p class="text-sm text-gray-400">© <%= Date.current.year %> Citeo. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const words = ["bienestar", "salud", "cuidado personal", "desarrollo", "equilibrio", "tranquilidad", "vida sana"];
+    const el = document.getElementById("rotating-word");
+    let index = 0;
+
+    setInterval(function() {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(10px)";
+      setTimeout(function() {
+        index = (index + 1) % words.length;
+        el.textContent = words[index];
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+      }, 300);
+    }, 3000);
+  });
+</script>
