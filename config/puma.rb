@@ -10,8 +10,7 @@
 threads_count = ENV.fetch("RAILS_MAX_THREADS") { 5 }.to_i
 threads threads_count, threads_count
 
-port_number = ENV.fetch("PORT") { 3000 }.to_i
-bind "tcp://0.0.0.0:#{port_number}"
+port ENV.fetch("PORT", 8080)
 
 rails_env = ENV.fetch("RAILS_ENV") { "development" }
 
