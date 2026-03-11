@@ -27,8 +27,12 @@ class Admin::UsersController < Admin::BaseController
   end
 
   def destroy
-    @user.destroy
-    redirect_to admin_users_path, notice: "Usuario eliminado"
+    if @user == current_user
+      redirect_to admin_user_path(@user), alert: "No puedes eliminarte a ti mismo"
+    else
+      @user.destroy
+      redirect_to admin_users_path, notice: "Usuario #{@user.full_name} eliminado"
+    end
   end
 
   def toggle_active

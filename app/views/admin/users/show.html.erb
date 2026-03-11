@@ -13,6 +13,9 @@
       <div class="flex gap-2">
         <%= link_to "Editar", edit_admin_user_path(@user), class: "px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700" %>
         <%= link_to @user.active? ? "Desactivar" : "Activar", toggle_active_admin_user_path(@user), data: { turbo_method: :patch }, class: "px-4 py-2 text-sm font-medium border rounded-lg #{@user.active? ? 'text-red-700 border-red-200 hover:bg-red-50' : 'text-green-700 border-green-200 hover:bg-green-50'}" %>
+        <% unless @user == current_user %>
+          <%= link_to "Eliminar", admin_user_path(@user), data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de eliminar a #{@user.full_name}? Esta acción no se puede deshacer." }, class: "px-4 py-2 text-sm font-medium text-red-700 border border-red-300 rounded-lg hover:bg-red-50" %>
+        <% end %>
       </div>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">

@@ -4,6 +4,8 @@ class BookingController < ApplicationController
   def professionals
     @professionals = User.where(role: [:professional, :org_admin]).active.includes(:organization, :services)
     @professionals = @professionals.where("first_name ILIKE :q OR last_name ILIKE :q", q: "%#{params[:q]}%") if params[:q].present?
+    @professionals = @professionals.where(specialty: params[:specialty]) if params[:specialty].present?
+    @professionals = @professionals.order(:first_name)
   end
 
   def show_professional
