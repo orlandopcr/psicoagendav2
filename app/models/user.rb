@@ -48,7 +48,7 @@ class User < ApplicationRecord
       )
       user
     else
-      create(
+      new_user = new(
         email: auth.info.email,
         first_name: auth.info.first_name || auth.info.name&.split(' ')&.first,
         last_name: auth.info.last_name || auth.info.name&.split(' ')&.last,
@@ -59,6 +59,9 @@ class User < ApplicationRecord
         role: :patient,
         approved: false
       )
+      new_user.skip_confirmation!
+      new_user.save
+      new_user
     end
   end
 
