@@ -18,6 +18,8 @@ class User < ApplicationRecord
   validates :last_name, presence: true
 
   scope :active, -> { where(active: true) }
+  scope :pending_approval, -> { where(approved: false) }
+  scope :approved, -> { where(approved: true) }
 
   def full_name
     "#{first_name} #{last_name}"
@@ -37,15 +39,47 @@ class User < ApplicationRecord
 
   def self.from_omniauth(auth)
     user = find_by(email: auth.info.email)
-    return nil unless user
 
-    user.update(
-      google_uid: auth.uid,
-      google_access_token: auth.credentials.token,
-      google_refresh_token: auth.credentials.refresh_token || user.google_refresh_token,
-      google_token_expires_at: Time.at(auth.credentials.expires_at)
-    )
-    user
+    if user
+      user.update(
+        google_uid: auth.uid,
+        google_access_token: auth.credentials.token,
+        google_refresh_token: auth.credentials.refresh_token.presence || user.google_refresh_token
+      )
+      user
+    else
+      create(
+        email: auth.info.email,
+        first_name: auth.info.first_name || auth.info.name&.split(' ')&.first,
+        last_name: auth.info.last_name || auth.info.name&.split(' ')&.last,
+        google_uid: auth.uid,
+        google_access_token: auth.credentials.token,
+        google_refresh_token: auth.credentials.refresh_token,
+        password: Devise.friendly_token[0, 20],
+        role: :patient,
+        approved: false
+      )
+    end
+  end
+
+  def approved?
+    approved
+  end
+
+  def approve!
+    update!(approved: true, approved_at: Time.current)
+  end
+
+  def reject!
+    update!(approved: false, approved_at: nil)
+  end
+
+  def active_for_authentication?
+    super && (admin? || approved?)
+  end
+
+  def inactive_message
+    approved? || admin? ? super : :not_approved
   end
 
   protected

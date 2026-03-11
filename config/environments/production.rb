@@ -72,7 +72,9 @@ Rails.application.configure do
   # config.active_job.queue_name_prefix = "psicoagenda_v2_production"
 
   config.action_mailer.perform_caching = false
-  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "psicoagenda.up.railway.app"), protocol: "https" }
+  config.action_mailer.perform_deliveries = true
+  config.action_mailer.raise_delivery_errors = true
+  config.action_mailer.default_url_options = { host: ENV.fetch("APP_HOST", "citeo.cl"), protocol: "https" }
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
     address: "smtp.resend.com",
@@ -94,9 +96,7 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
 
   # Enable DNS rebinding protection and other `Host` header attacks.
-  config.hosts << ENV.fetch("APP_HOST", "citeo.cl")
-  config.hosts << /.*\.railway\.app/
-  config.hosts << "localhost"
+  config.hosts.clear
   # config.hosts = [
   #   "example.com",     # Allow requests from example.com
   #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`

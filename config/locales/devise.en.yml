@@ -1,0 +1,4 @@
+en:
+  devise:
+    failure:
+      not_approved: "Your account has not been approved by an administrator yet. We'll notify you when it's ready."
