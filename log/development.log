@@ -9195,3 +9195,13 @@ Processing by AvailabilitiesController#index as HTML
 Completed 200 OK in 53ms (Views: 29.6ms | ActiveRecord: 6.3ms | Allocations: 12980)
 
 
+[dotenv] Set [36mDATABASE_URL[0m, [36mSECRET_KEY_BASE[0m, [36mGOOGLE_CLIENT_ID[0m, [36mGOOGLE_CLIENT_SECRET[0m, [36mMAILER_FROM[0m, [36mRESEND_API_KEY[0m, [36mREDIS_URL[0m, [36mAPP_HOST[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mDATABASE_URL[0m, [36mSECRET_KEY_BASE[0m, [36mGOOGLE_CLIENT_ID[0m, [36mGOOGLE_CLIENT_SECRET[0m, [36mMAILER_FROM[0m, [36mRESEND_API_KEY[0m, [36mREDIS_URL[0m, [36mAPP_HOST[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mDATABASE_URL[0m, [36mSECRET_KEY_BASE[0m, [36mGOOGLE_CLIENT_ID[0m, [36mGOOGLE_CLIENT_SECRET[0m, [36mMAILER_FROM[0m, [36mRESEND_API_KEY[0m, [36mREDIS_URL[0m, [36mAPP_HOST[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mDATABASE_URL[0m, [36mSECRET_KEY_BASE[0m, [36mRAILS_ENV[0m, [36mGOOGLE_CLIENT_ID[0m, [36mGOOGLE_CLIENT_SECRET[0m, [36mMAILER_FROM[0m, [36mRESEND_API_KEY[0m, [36mREDIS_URL[0m, [36mAPP_HOST[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mDATABASE_URL[0m, [36mSECRET_KEY_BASE[0m, [36mGOOGLE_CLIENT_ID[0m, [36mGOOGLE_CLIENT_SECRET[0m, [36mMAILER_FROM[0m, [36mRESEND_API_KEY[0m, [36mREDIS_URL[0m, [36mAPP_HOST[0m
+[dotenv] Loaded [33m.env[0m
