@@ -94,6 +94,9 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
 
   # Enable DNS rebinding protection and other `Host` header attacks.
+  config.hosts << ENV.fetch("APP_HOST", "citeo.cl")
+  config.hosts << /.*\.railway\.app/
+  config.hosts << "localhost"
   # config.hosts = [
   #   "example.com",     # Allow requests from example.com
   #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`
