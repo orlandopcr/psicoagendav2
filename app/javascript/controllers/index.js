@@ -6,3 +6,6 @@ application.register("alert", AlertController)
 
 import DropdownController from "controllers/dropdown_controller"
 application.register("dropdown", DropdownController)
+
+import RegistrationController from "controllers/registration_controller"
+application.register("registration", RegistrationController)

@@ -31,8 +31,8 @@ gem "friendly_id", "~> 5.5"
 
 # Background jobs
 gem "sidekiq", "~> 7.3"
-gem "redis", ">= 4.0.1"
 gem "connection_pool", "~> 2.4"
+gem "resend", "~> 0.17"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows]

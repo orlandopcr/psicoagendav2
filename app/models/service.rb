@@ -1,5 +1,5 @@
 class Service < ApplicationRecord
-  belongs_to :organization
+  belongs_to :organization, optional: true
   belongs_to :user
 
   has_many :appointments, dependent: :restrict_with_error
