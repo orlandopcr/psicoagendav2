@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: ENV.fetch("MAILER_FROM", "notificaciones@psicoagenda.cl")
+  default from: ENV.fetch("MAILER_FROM", "onboarding@resend.dev")
   layout "mailer"
 end

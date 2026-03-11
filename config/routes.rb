@@ -70,5 +70,6 @@ Rails.application.routes.draw do
     end
     resources :organizations
     resources :appointments, only: [:index]
+    post "test_email", to: "base#test_email"
   end
 end
