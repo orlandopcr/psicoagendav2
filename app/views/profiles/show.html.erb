@@ -18,6 +18,26 @@
 
   <% if current_user.professional? || current_user.org_admin? %>
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Centro de Salud</h2>
+      <% if current_user.organization %>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-900"><%= current_user.organization.name %></p>
+            <p class="text-xs text-gray-500">
+              <%= current_user.organization.particular? ? "Profesional particular" : "Centro de salud" %>
+              <% if current_user.organization.city.present? %>· <%= current_user.organization.city %><% end %>
+            </p>
+          </div>
+          <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium <%= current_user.organization.particular? ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800' %>">
+            <%= current_user.organization.particular? ? "Particular" : "Clínica" %>
+          </span>
+        </div>
+      <% else %>
+        <p class="text-sm text-gray-500">No tienes un centro de salud asociado.</p>
+      <% end %>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
       <h2 class="text-lg font-semibold text-gray-900 mb-4">Google Calendar</h2>
       <% if current_user.google_calendar_connected? %>
         <div class="flex items-center justify-between">
