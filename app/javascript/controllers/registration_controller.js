@@ -9,6 +9,9 @@ export default class extends Controller {
     if (this.hasGoogleRoleInputTarget) {
       this.googleRoleInputTarget.value = role
     }
+    // Persist role in cookie so it survives the Google OAuth redirect
+    const secure = location.protocol === "https:" ? "; Secure" : ""
+    document.cookie = `pending_google_role=${role}; path=/; max-age=300; SameSite=Lax${secure}`
     this.roleSelectorTarget.classList.add("hidden")
     this.formTarget.classList.remove("hidden")
 

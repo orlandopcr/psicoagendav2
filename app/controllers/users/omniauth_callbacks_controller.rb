@@ -1,6 +1,8 @@
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def google_oauth2
-    role = request.env["omniauth.params"]&.dig("role").presence || "patient"
+    role = cookies[:pending_google_role].presence || "patient"
+    role = "patient" unless %w[patient professional].include?(role)
+    cookies.delete(:pending_google_role, path: "/")
     @user, newly_created = User.from_omniauth(request.env["omniauth.auth"], role: role)
 
     if @user.persisted?
