@@ -14,7 +14,8 @@
       </div>
       <div class="flex items-center gap-3">
         <% if user_signed_in? %>
-          <%= link_to "Mi Panel", dashboard_path, class: "text-sm font-medium text-gray-700 hover:text-indigo-600" %>
+          <% panel_path = current_user.admin? ? admin_dashboard_path : (current_user.professional? || current_user.org_admin? ? professional_dashboard_path : patient_dashboard_path) %>
+          <%= link_to "Mi Panel", panel_path, class: "text-sm font-medium text-gray-700 hover:text-indigo-600" %>
         <% else %>
           <%= link_to "Iniciar sesión", new_user_session_path, class: "text-sm font-medium text-gray-700 hover:text-indigo-600" %>
           <%= link_to "Registrarse", new_user_registration_path, class: "px-4 py-2 rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700" %>
