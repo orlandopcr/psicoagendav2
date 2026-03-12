@@ -42,13 +42,14 @@ class Admin::UsersController < Admin::BaseController
 
   def approve
     @user.approve!
-    # TODO: enviar email de notificación
-    redirect_to admin_user_path(@user), notice: "Usuario #{@user.full_name} aprobado exitosamente"
+    AdminMailer.professional_approved(@user).deliver_later
+    redirect_to admin_user_path(@user), notice: "Usuario #{@user.full_name} aprobado. Se le notificó por email."
   end
 
   def reject
     @user.reject!
-    redirect_to admin_user_path(@user), notice: "Usuario #{@user.full_name} rechazado"
+    AdminMailer.professional_rejected(@user).deliver_later
+    redirect_to admin_user_path(@user), notice: "Usuario #{@user.full_name} rechazado. Se le notificó por email."
   end
 
   private
