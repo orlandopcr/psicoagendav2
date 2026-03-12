@@ -1,0 +1,11 @@
+<h1>🔔 Nuevo profesional pendiente de aprobación</h1>
+<p>Un nuevo profesional se ha registrado en Citeo y está esperando aprobación:</p>
+
+<div class="info-box">
+  <div class="info-row"><span class="info-label">Nombre:</span> <span class="info-value"><%= @user.full_name %></span></div>
+  <div class="info-row"><span class="info-label">Email:</span> <span class="info-value"><%= @user.email %></span></div>
+  <div class="info-row"><span class="info-label">Especialidad:</span> <span class="info-value"><%= @user.specialty.presence || "No especificada" %></span></div>
+  <div class="info-row"><span class="info-label">Registro:</span> <span class="info-value"><%= I18n.l(@user.created_at, format: :long) %></span></div>
+</div>
+
+<a href="<%= admin_user_url(@user) %>" class="btn">Revisar en el panel admin</a>
