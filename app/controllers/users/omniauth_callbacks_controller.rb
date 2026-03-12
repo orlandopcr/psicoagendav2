@@ -1,13 +1,18 @@
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def google_oauth2
-    @user = User.from_omniauth(request.env["omniauth.auth"])
+    role = request.env["omniauth.params"]&.dig("role").presence || "patient"
+    @user, newly_created = User.from_omniauth(request.env["omniauth.auth"], role: role)
 
     if @user.persisted?
+      if newly_created && @user.professional?
+        AdminMailer.new_professional_signup(@user).deliver_later
+      end
+
       if @user.active_for_authentication?
         flash[:notice] = I18n.t("devise.omniauth_callbacks.success", kind: "Google")
         sign_in_and_redirect @user, event: :authentication
       else
-        flash[:alert] = "Tu cuenta aún no ha sido aprobada por un administrador. Te notificaremos cuando esté lista."
+        flash[:alert] = "Tu cuenta profesional fue creada y está pendiente de aprobación. Te notificaremos por email cuando esté lista."
         redirect_to new_user_session_path
       end
     else

@@ -47,7 +47,7 @@ class User < ApplicationRecord
     notifications.unread.count
   end
 
-  def self.from_omniauth(auth)
+  def self.from_omniauth(auth, role: "patient")
     user = find_by(email: auth.info.email)
 
     if user
@@ -56,23 +56,24 @@ class User < ApplicationRecord
         google_access_token: auth.credentials.token,
         google_refresh_token: auth.credentials.refresh_token.presence || user.google_refresh_token
       )
-      user
-    else
-      new_user = new(
-        email: auth.info.email,
-        first_name: auth.info.first_name || auth.info.name&.split(' ')&.first,
-        last_name: auth.info.last_name || auth.info.name&.split(' ')&.last,
-        google_uid: auth.uid,
-        google_access_token: auth.credentials.token,
-        google_refresh_token: auth.credentials.refresh_token,
-        password: Devise.friendly_token[0, 20],
-        role: :patient,
-        approved: true
-      )
-      new_user.skip_confirmation!
-      new_user.save
-      new_user
+      return [user, false]
     end
+
+    role = "patient" unless %w[patient professional].include?(role.to_s)
+    new_user = new(
+      email: auth.info.email,
+      first_name: auth.info.first_name || auth.info.name&.split(" ")&.first,
+      last_name: auth.info.last_name || auth.info.name&.split(" ")&.last,
+      google_uid: auth.uid,
+      google_access_token: auth.credentials.token,
+      google_refresh_token: auth.credentials.refresh_token,
+      password: Devise.friendly_token[0, 20],
+      role: role,
+      approved: role == "patient"
+    )
+    new_user.skip_confirmation!
+    new_user.save
+    [new_user, new_user.persisted?]
   end
 
   def approved?
