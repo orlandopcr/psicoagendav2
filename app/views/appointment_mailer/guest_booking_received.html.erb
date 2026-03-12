@@ -1,0 +1,12 @@
+<h1>📅 Solicitud de cita recibida</h1>
+<p>Hola <%= @patient.first_name %>,</p>
+<p>Hemos recibido tu solicitud de cita con <strong><%= @professional.full_name %></strong>. Te notificaremos cuando sea confirmada.</p>
+
+<div class="info-box">
+  <div class="info-row"><span class="info-label">Servicio:</span> <span class="info-value"><%= @service.name %></span></div>
+  <div class="info-row"><span class="info-label">Profesional:</span> <span class="info-value"><%= @professional.full_name %></span></div>
+  <div class="info-row"><span class="info-label">Fecha:</span> <span class="info-value"><%= I18n.l(@appointment.start_at, format: :long) %></span></div>
+  <div class="info-row"><span class="info-label">Hora:</span> <span class="info-value"><%= @appointment.start_at.strftime("%H:%M") %> - <%= @appointment.end_at.strftime("%H:%M") %></span></div>
+</div>
+
+<p style="margin-top: 16px; color: #6b7280; font-size: 14px;">Recibirás otro email cuando el profesional confirme o rechace tu solicitud.</p>
