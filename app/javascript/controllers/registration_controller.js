@@ -1,12 +1,26 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  toggleSpecialty(event) {
-    const field = document.getElementById("specialty-field")
-    if (event.target.value === "professional") {
-      field.classList.remove("hidden")
+  static targets = ["roleSelector", "form", "roleInput", "specialtyField"]
+
+  selectRole(event) {
+    const role = event.currentTarget.dataset.role
+    this.roleInputTarget.value = role
+    this.roleSelectorTarget.classList.add("hidden")
+    this.formTarget.classList.remove("hidden")
+
+    if (role === "professional") {
+      this.specialtyFieldTarget.classList.remove("hidden")
     } else {
-      field.classList.add("hidden")
+      this.specialtyFieldTarget.classList.add("hidden")
+    }
+  }
+
+  toggleSpecialty(event) {
+    if (event.target.value === "professional") {
+      this.specialtyFieldTarget.classList.remove("hidden")
+    } else {
+      this.specialtyFieldTarget.classList.add("hidden")
     }
   }
 }
