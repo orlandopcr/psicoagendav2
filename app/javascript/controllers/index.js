@@ -9,3 +9,6 @@ application.register("dropdown", DropdownController)
 
 import RegistrationController from "controllers/registration_controller"
 application.register("registration", RegistrationController)
+
+import MobileMenuController from "controllers/mobile_menu_controller"
+application.register("mobile-menu", MobileMenuController)
