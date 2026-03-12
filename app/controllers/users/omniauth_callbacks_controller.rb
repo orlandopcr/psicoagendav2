@@ -12,8 +12,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
         flash[:notice] = I18n.t("devise.omniauth_callbacks.success", kind: "Google")
         sign_in_and_redirect @user, event: :authentication
       else
-        flash[:alert] = "Tu cuenta profesional fue creada y está pendiente de aprobación. Te notificaremos por email cuando esté lista."
-        redirect_to new_user_session_path
+        redirect_to pending_approval_path
       end
     else
       session["devise.google_data"] = request.env["omniauth.auth"].except(:extra)

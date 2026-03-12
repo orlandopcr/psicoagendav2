@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   # Root
   root "pages#home"
+  get "pending_approval", to: "pages#pending_approval", as: :pending_approval
 
   # Dashboards
   get "dashboard/professional", to: "dashboard#professional", as: :professional_dashboard

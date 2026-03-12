@@ -11,8 +11,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   def after_inactive_sign_up_path_for(resource)
     create_organization_if_needed(resource) if resource.professional? || resource.org_admin?
     AdminMailer.new_professional_signup(resource).deliver_later
-    flash[:notice] = "Tu cuenta fue creada exitosamente. Un administrador revisará tu solicitud y te notificaremos cuando esté aprobada."
-    new_user_session_path
+    pending_approval_path
   end
 
   private
