@@ -32,4 +32,70 @@ class BookingController < ApplicationController
       @slots = []
     end
   end
+
+  def new_guest_booking
+    @professional = User.find(params[:id])
+    @service = @professional.services.active.find(params[:service_id])
+    @start_at = Time.zone.parse(params[:start_at])
+    @end_at = @start_at + @service.duration_minutes.minutes
+  end
+
+  def create_guest_booking
+    @professional = User.find(params[:id])
+    @service = @professional.services.active.find(params[:service_id])
+    @start_at = Time.zone.parse(params[:start_at])
+    @end_at = @start_at + @service.duration_minutes.minutes
+
+    guest = find_or_create_guest(
+      email: params[:email],
+      first_name: params[:first_name],
+      last_name: params[:last_name],
+      phone: params[:phone]
+    )
+
+    unless guest.persisted?
+      flash.now[:alert] = guest.errors.full_messages.join(", ")
+      render :new_guest_booking, status: :unprocessable_entity and return
+    end
+
+    appointment = Appointment.new(
+      professional: @professional,
+      patient: guest,
+      service: @service,
+      organization: @professional.organization,
+      start_at: @start_at,
+      end_at: @end_at,
+      patient_notes: params[:notes]
+    )
+
+    if appointment.save
+      AppointmentMailer.guest_booking_received(appointment).deliver_later
+      redirect_to booking_professional_path(@professional),
+        notice: "¡Solicitud enviada! Recibirás una confirmación en #{guest.email}"
+    else
+      flash.now[:alert] = appointment.errors.full_messages.join(", ")
+      render :new_guest_booking, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def find_or_create_guest(email:, first_name:, last_name:, phone: nil)
+    email = email.to_s.downcase.strip
+    user = User.find_by(email: email)
+    return user if user
+
+    user = User.new(
+      email: email,
+      first_name: first_name,
+      last_name: last_name,
+      phone: phone,
+      password: Devise.friendly_token[0, 20],
+      role: :patient,
+      approved: true
+    )
+    user.skip_confirmation!
+    user.save
+    user
+  end
 end

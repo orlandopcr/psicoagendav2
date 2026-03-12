@@ -25,6 +25,11 @@ class AppointmentMailer < ApplicationMailer
     mail(to: @patient.email, subject: "🔔 Recordatorio: Cita mañana con #{@professional.full_name}")
   end
 
+  def guest_booking_received(appointment)
+    setup_vars(appointment)
+    mail(to: @patient.email, subject: "📅 Solicitud de cita recibida - #{@professional.full_name}")
+  end
+
   private
 
   def setup_vars(appointment)

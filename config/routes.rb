@@ -57,6 +57,8 @@ Rails.application.routes.draw do
   # Public booking
   get "booking/professionals", to: "booking#professionals", as: :booking_professionals
   get "booking/professionals/:id", to: "booking#show_professional", as: :booking_professional
+  get "booking/professionals/:id/book", to: "booking#new_guest_booking", as: :new_guest_booking
+  post "booking/professionals/:id/book", to: "booking#create_guest_booking", as: :guest_booking
 
   # Admin panel
   namespace :admin do
