@@ -17,6 +17,16 @@ class User < ApplicationRecord
   validates :first_name, presence: true
   validates :last_name, presence: true
 
+  before_create :auto_approve_patient
+
+  private
+
+  def auto_approve_patient
+    self.approved = true if patient?
+  end
+
+  public
+
   scope :active, -> { where(active: true) }
   scope :pending_approval, -> { where(approved: false) }
   scope :approved, -> { where(approved: true) }
@@ -57,7 +67,7 @@ class User < ApplicationRecord
         google_refresh_token: auth.credentials.refresh_token,
         password: Devise.friendly_token[0, 20],
         role: :patient,
-        approved: false
+        approved: true
       )
       new_user.skip_confirmation!
       new_user.save
@@ -78,11 +88,11 @@ class User < ApplicationRecord
   end
 
   def active_for_authentication?
-    super && (admin? || approved?)
+    super && (patient? || admin? || approved?)
   end
 
   def inactive_message
-    approved? || admin? ? super : :not_approved
+    patient? || approved? || admin? ? super : :not_approved
   end
 
   protected
