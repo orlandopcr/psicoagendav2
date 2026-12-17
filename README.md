@@ -31,13 +31,9 @@ bin/dev
 
 Copia `.env.example` a `.env` y configura los valores.
 
-## Credenciales de demo
+## Cuentas de demo
 
-| Rol | Email | Password |
-|-----|-------|----------|
-| Admin | admin@psicoagenda.cl | password123 |
-| Profesional | psicologa@psicoagenda.cl | password123 |
-| Paciente | paciente@demo.cl | password123 |
+`bin/rails db:seed` crea cuentas de ejemplo para cada rol (admin, profesional y paciente). Revisa `db/seeds.rb` para ver los datos de acceso. Son solo para desarrollo local.
 
 ## Features
 
